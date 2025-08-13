@@ -1,0 +1,63 @@
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+}
+
+.App {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.info {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 0, 0, 0.8);
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+/* Floating red particles */
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  animation: floatUp 5s linear infinite;
+  opacity: 0.8;
+}
+
+/* Random placement */
+.particle:nth-child(2n) {
+  background: #ff4d4d;
+}
+.particle:nth-child(3n) {
+  background: #ff1a1a;
+}
+
+.particle {
+  top: 100%;
+  left: calc(100% * var(--random-x));
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-120vh) scale(0.5);
+    opacity: 0;
+  }
+}
